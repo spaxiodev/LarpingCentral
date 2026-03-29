@@ -1,4 +1,8 @@
+"use client";
+
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useMemo } from "react";
 
 import { FilterBar } from "@/components/discover/filter-bar";
 import { ListingMosaic } from "@/components/listings/listing-mosaic";
@@ -18,45 +22,45 @@ function money(n: number) {
   }).format(n);
 }
 
-export default async function DiscoverPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  const sp = await searchParams;
-  const tab = (sp.tab as string | undefined) ?? "listings";
-  const city = (sp.city as string | undefined) ?? "";
-  const category = (sp.category as CategoryKey | undefined) ?? "";
-  const vibe = (sp.vibe as VibeTag | undefined) ?? "";
-  const occasion = (sp.occasion as OccasionTag | undefined) ?? "";
-  const sort = (sp.sort as string | undefined) ?? "featured";
+export default function DiscoverPage() {
+  const sp = useSearchParams();
+
+  const tab = sp.get("tab") ?? "listings";
+  const city = sp.get("city") ?? "";
+  const category = (sp.get("category") as CategoryKey | null) ?? "";
+  const vibe = (sp.get("vibe") as VibeTag | null) ?? "";
+  const occasion = (sp.get("occasion") as OccasionTag | null) ?? "";
+  const sort = sp.get("sort") ?? "featured";
 
   const heroCity = city
     ? CITIES.find((c) => c.slug === (city as CitySlug))
     : undefined;
 
-  const listings = LISTINGS.filter((l) => {
-    if (city && l.city !== city) return false;
-    if (category && l.category !== category) return false;
-    if (vibe && !l.vibeTags.includes(vibe)) return false;
-    if (occasion && !l.occasionTags.includes(occasion)) return false;
-    return true;
-  }).slice();
+  const listings = useMemo(() => {
+    const filtered = LISTINGS.filter((l) => {
+      if (city && l.city !== city) return false;
+      if (category && l.category !== category) return false;
+      if (vibe && !l.vibeTags.includes(vibe as VibeTag)) return false;
+      if (occasion && !l.occasionTags.includes(occasion as OccasionTag)) return false;
+      return true;
+    });
 
-  const packages = PACKAGES.filter((p) => {
-    if (city && p.city !== city) return false;
-    if (vibe && !p.vibeTags.includes(vibe)) return false;
-    if (occasion && !p.occasionTags.includes(occasion)) return false;
-    return true;
-  }).slice();
+    if (sort === "price-asc") filtered.sort((a, b) => a.price - b.price);
+    else if (sort === "price-desc") filtered.sort((a, b) => b.price - a.price);
+    else if (sort === "rating") filtered.sort((a, b) => b.rating - a.rating);
+    else filtered.sort((a, b) => Number(b.featured) - Number(a.featured));
 
-  const sortListings = () => {
-    if (sort === "price-asc") listings.sort((a, b) => a.price - b.price);
-    else if (sort === "price-desc") listings.sort((a, b) => b.price - a.price);
-    else if (sort === "rating") listings.sort((a, b) => b.rating - a.rating);
-    else listings.sort((a, b) => Number(b.featured) - Number(a.featured));
-  };
-  sortListings();
+    return filtered;
+  }, [city, category, vibe, occasion, sort]);
+
+  const packages = useMemo(() => {
+    return PACKAGES.filter((p) => {
+      if (city && p.city !== city) return false;
+      if (vibe && !p.vibeTags.includes(vibe as VibeTag)) return false;
+      if (occasion && !p.occasionTags.includes(occasion as OccasionTag)) return false;
+      return true;
+    });
+  }, [city, vibe, occasion]);
 
   return (
     <div>
@@ -216,7 +220,7 @@ export default async function DiscoverPage({
                 Prefer a tailored shortlist?
               </div>
               <p className="mt-3 text-sm md:text-[15px] leading-relaxed text-[color:var(--lx-muted)]">
-                Tell us your city, dates, vibe, and budget. We’ll curate options
+                Tell us your city, dates, vibe, and budget. We'll curate options
                 designed to look premium on camera — and work smoothly in real life.
               </p>
             </div>
@@ -234,4 +238,3 @@ export default async function DiscoverPage({
     </div>
   );
 }
-

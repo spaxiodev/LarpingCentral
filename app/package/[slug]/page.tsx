@@ -7,6 +7,10 @@ import { Container } from "@/components/ui/container";
 import { SectionHeader } from "@/components/ui/section-header";
 import { packageBySlug, PACKAGES, LISTINGS } from "@/lib/mock-data";
 
+export function generateStaticParams() {
+  return PACKAGES.map((p) => ({ slug: p.slug }));
+}
+
 function money(n: number) {
   return new Intl.NumberFormat("en-US", {
     style: "currency",

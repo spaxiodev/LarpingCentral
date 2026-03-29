@@ -6,6 +6,10 @@ import * as React from "react";
 import { ListingEditor } from "@/components/partner/listing-editor";
 import { LISTINGS } from "@/lib/vendor-mock-data";
 
+export function generateStaticParams() {
+  return LISTINGS.map((l) => ({ id: l.id }));
+}
+
 export default function PartnerListingEditPage() {
   const params = useParams<{ id: string }>();
   const id = params?.id;

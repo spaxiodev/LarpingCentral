@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Larping Central</string>
+    <string name="title_activity_main">Larping Central</string>
+    <string name="package_name">com.larpingcentral.app</string>
+    <string name="custom_url_scheme">com.larpingcentral.app</string>
+</resources>

@@ -8,6 +8,10 @@ import { Container } from "@/components/ui/container";
 import { SectionHeader } from "@/components/ui/section-header";
 import { LISTINGS, listingBySlug, PACKAGES } from "@/lib/mock-data";
 
+export function generateStaticParams() {
+  return LISTINGS.map((l) => ({ slug: l.slug }));
+}
+
 function money(n: number) {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
