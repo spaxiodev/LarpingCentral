@@ -65,3 +65,35 @@ body {
     transform: translateX(100%);
   }
 }
+
+/* Mobile utilities */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Safe area aware padding for bottom nav */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Snap scroll momentum on iOS */
+.snap-x {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Touch-action for swipe areas */
+.touch-pan-x {
+  touch-action: pan-x;
+}
+
+/* Prevent text selection on tap-heavy mobile UI */
+.select-none {
+  -webkit-user-select: none;
+  user-select: none;
+}

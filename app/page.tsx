@@ -5,6 +5,9 @@ import { DestinationTicker } from "@/components/landing/destination-ticker";
 import { LandingHero } from "@/components/landing/hero";
 import { PackageSpotlight } from "@/components/landing/package-spotlight";
 import { Testimonials } from "@/components/landing/testimonials";
+import { MobileCitiesRow } from "@/components/mobile/cities-row";
+import { MobileFeaturedScroll } from "@/components/mobile/featured-scroll";
+import { MobileHero } from "@/components/mobile/mobile-hero";
 import { ListingMosaic } from "@/components/listings/listing-mosaic";
 import { Container } from "@/components/ui/container";
 import { SectionHeader } from "@/components/ui/section-header";
@@ -12,10 +15,21 @@ import { LISTINGS } from "@/lib/mock-data";
 
 export default function Home() {
   const featured = LISTINGS.filter((l) => l.featured).slice(0, 7);
+  const mobileFeatured = LISTINGS.filter((l) => l.featured).slice(0, 8);
 
   return (
     <div>
-      <LandingHero />
+      {/* Mobile-first experience */}
+      <MobileHero />
+      <MobileFeaturedScroll listings={mobileFeatured} title="Featured near you" />
+
+      {/* Mobile cities quick-access */}
+      <MobileCitiesRow />
+
+      {/* Desktop hero — hidden on mobile */}
+      <div className="hidden md:block">
+        <LandingHero />
+      </div>
 
       <Container className="mt-14 md:mt-20">
         <SectionHeader
@@ -32,7 +46,8 @@ export default function Home() {
         <DestinationTicker />
       </Container>
 
-      <Container className="mt-14 md:mt-24">
+      {/* Featured grid — desktop only (mobile gets the horizontal scroll above) */}
+      <Container className="hidden md:block mt-14 md:mt-24">
         <SectionHeader
           eyebrow="Featured"
           title="High-impact picks — cinematic, polished, and ready to book."
